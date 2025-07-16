@@ -3,6 +3,8 @@
       <h1 class="title">Cronometro</h1>
   
       <MostrarTiempo :time="formattedTime" :running="timerActive" />
+      
+
   
       <Botones
         :running="timerActive"
@@ -10,9 +12,10 @@
         @pause="pause"
         @reset="reset"
         @saveLap="saveLap"
+        
       />
   
-      <MejoresTiempos :laps="laps" />
+      <MejoresTiempos :laps="laps" @deleteLap="deleteLap" />
     </div>
   </template>
   
@@ -22,23 +25,27 @@
   import Botones from '~/componentes/botones.vue'
   import MejoresTiempos from '~/componentes/mejorestiempos.vue'
   
+  
   const time = ref(0)
   const timer = ref(null)
   const laps = ref([])
   const timerActive = ref(false)
   
   const formattedTime = computed(() => {
-    const minutes = Math.floor(time.value / 60)
-    const seconds = time.value % 60
-    return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
-  })
+  const total = time.value
+  const minutes = Math.floor(total / 60)
+  const seconds = Math.floor(total % 60)
+  const centiseconds = Math.floor((total % 1) * 100) // 1 segundo = 100 centésimas
+
+  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}.${String(centiseconds).padStart(2, '0')}`
+})
   
   function start() {
     if (!timer.value) {
       timerActive.value = true
       timer.value = setInterval(() => {
-        time.value++
-      }, 1000)
+        time.value = time.value + 0.01;
+      }, 10)
     }
   }
   
@@ -57,6 +64,11 @@
   function saveLap() {
     laps.value.push(formattedTime.value)
   }
+
+  function deleteLap(index) {
+  laps.value.splice(index, 1)
+}
+
   </script>
   
   <style scoped>

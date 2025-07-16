@@ -4,6 +4,7 @@
       <ul>
         <li v-for="(lap, index) in laps" :key="index">
           <span class="lap-number">#{{ index + 1 }}</span> {{ lap }}
+          <button class="delete" @click="$emit('deleteLap', index)">✖</button>
         </li>
       </ul>
     </div>
@@ -55,5 +56,18 @@
   .laps li:last-child {
     border-bottom: none;
   }
+  .delete {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #ff4d4f;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.delete:hover {
+  transform: scale(1.2);
+}
+
   </style>
   

@@ -21,7 +21,7 @@
     font-family: 'Courier New', Courier, monospace;
     box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     text-align: center;
-    width: 18rem;
+    width: 25rem;
     user-select: none;
     transition: background-color 0.3s ease;
   }
