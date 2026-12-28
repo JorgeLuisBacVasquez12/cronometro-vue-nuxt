@@ -1,75 +1,42 @@
-# Nuxt Minimal Starter
+# Cronómetro con Vue y Nuxt
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Cronómetro web sencillo desarrollado con Nuxt 3 y Vue 3, con componentes para mostrar el tiempo, controlar el temporizador y visualizar los tiempos guardados.
 
-## Setup
+## Funcionalidades
 
-Make sure to install dependencies:
+- Iniciar y pausar el cronómetro.
+- Mostrar minutos, segundos y centésimas.
+- Guardar y eliminar tiempos mientras el cronómetro está en uso.
+- Reiniciar el tiempo y vaciar los registros.
+
+Los tiempos se mantienen en memoria durante la sesión. El temporizador se basa en intervalos del navegador; es una demostración y no un instrumento de medición de precisión.
+
+## Estructura
+
+- `pages/index.vue`: estado y lógica del temporizador.
+- `componentes/mostrartiempo.vue`: visualización del tiempo.
+- `componentes/botones.vue`: controles.
+- `componentes/mejorestiempos.vue`: listado de registros.
+
+## Ejecutar localmente
+
+Requisitos: Node.js compatible con la versión de Nuxt del proyecto y npm.
+
+Desde el directorio del repositorio:
 
 ```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
+npm ci
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Abrir [http://localhost:3000](http://localhost:3000).
 
-Build the application for production:
+Para compilar y previsualizar localmente:
 
 ```bash
-# npm
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
 npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Consulta la [documentación de Nuxt](https://nuxt.com/docs/getting-started/introduction) para conocer más sobre el framework y su [guía de despliegue](https://nuxt.com/docs/getting-started/deployment).
+
